@@ -138,6 +138,10 @@ button:disabled, a[aria-disabled="true"] { cursor: not-allowed; }
 .hero-title em, .hero-title span.accent { font-style: normal; color: var(--red); }
 .hero-lead { max-width: 480px; color: #5c5a55; font-size: 17px; line-height: 1.7; margin-bottom: 28px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.button-live { gap: 10px; }
+.live-dot { width: 9px; height: 9px; border-radius: 50%; background: #fff; flex-shrink: 0; animation: live-pulse 1.6s ease-in-out infinite; }
+@keyframes live-pulse { 0%,100% { opacity: 1; } 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
 .hero-meta { margin: 22px 0 0; font-size: 11px; color: var(--muted); }
 .hero-meta a { color: #4b4a47; }
 .hero-visual {
@@ -569,7 +573,8 @@ window.GRADUATION_CONFIG = {
           <h1 id="page-title" class="hero-title">Fall 2026<br>Graduation<span class="hero-period">.</span></h1>
           <p class="hero-lead">Ceremony details and practical information for graduates, families, and friends. Plan your visit and get ready to celebrate.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#ceremonies">Explore the ceremony <span aria-hidden="true">↓</span></a>
+            <a class="button button-primary button-live" data-link="livestream" href="https://go.ncsu.edu/abmgraduationfall26" target="_blank" rel="noopener"><span class="live-dot" aria-hidden="true"></span> Watch the livestream <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="#ceremonies">Explore the ceremony <span aria-hidden="true">↓</span></a>
             <button class="button button-secondary" type="button" data-calendar="department">Add to calendar <span aria-hidden="true">+</span></button>
           </div>
           <p class="hero-meta">Friday, December 11 <span aria-hidden="true">·</span> 12 noon <span aria-hidden="true">·</span> Nelson Hall</p>

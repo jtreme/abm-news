@@ -34,12 +34,10 @@ jobs:
         run: |
           gh label create opportunities-check --color CC0000 --description "Scheduled opportunities page check" 2>/dev/null || true
           num=$(gh issue list --label opportunities-check --state open --json number --jq '.[0].number // empty')
-          if [ "${PROBLEMS:-0}" -gt 0 ]; then
-            if [ -n "$num" ]; then
-              gh issue comment "$num" --body-file report.md
-            else
-              gh issue create --title "Opportunities page: postings to review" --label opportunities-check --assignee jtreme --body-file report.md
-            fi
-          elif [ -n "$num" ]; then
-            gh issue close "$num" --comment "$(cat report.md)"
+          # Rewrite the body of the one open issue instead of adding a comment.
+          # Comments send an email every run. Body edits do not.
+          if [ -n "$num" ]; then
+            gh issue edit "$num" --body-file report.md
+          elif [ "${PROBLEMS:-0}" -gt 0 ]; then
+            gh issue create --title "Opportunities page: postings to review" --label opportunities-check --body-file report.md
           fi
